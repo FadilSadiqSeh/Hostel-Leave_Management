@@ -20,8 +20,8 @@ load_dotenv()
 
 app = Flask(
     __name__,
-    template_folder='../frontend',
-    static_folder='../frontend',
+    template_folder='frontend',
+    static_folder='frontend',
     static_url_path='')
 
 @app.route('/api/test-db', methods=['GET'])
@@ -117,7 +117,7 @@ def role_required(roles):
             if 'role' not in session or session['role'] not in roles:
                 if request.path.startswith('/api/'):
                     return jsonify({'error': 'Access Denied: Unauthorized role'}), 403
-                return render_template('403.html'), 403
+                return send_from_directory('frontend', '403.html'), 403
             return f(*args, **kwargs)
         return decorated_function
     return decorator
@@ -159,19 +159,19 @@ def reset_failed_logins(identifier):
 def forbidden(e):
     if request.path.startswith('/api/'):
         return jsonify({'error': '403 Forbidden'}), 403
-    return render_template('403.html'), 403
+    return send_from_directory('frontend', '403.html'), 403
 
 @app.errorhandler(404)
 def not_found(e):
     if request.path.startswith('/api/'):
         return jsonify({'error': '404 Not Found'}), 404
-    return render_template('404.html'), 404
+    return send_from_directory('frontend', '404.html'), 404
 
 @app.errorhandler(500)
 def server_error(e):
     if request.path.startswith('/api/'):
         return jsonify({'error': '500 Internal Server Error'}), 500
-    return render_template('500.html'), 500
+    return send_from_directory('frontend', '500.html'), 500
 
 def log_activity(user_id, action, details=None):
     try:
@@ -1260,44 +1260,44 @@ def handle_settings():
 
 @app.route('/')
 def index():
-    return send_from_directory('../frontend', 'index.html')
+    return send_from_directory('frontend', 'index.html')
 
 @app.route('/student-login')
 def student_login_page():
-    return send_from_directory('../frontend', 'student-login.html')
+    return send_from_directory('frontend', 'student-login.html')
 
 @app.route('/warden-login')
 def warden_login_page():
-    return send_from_directory('../frontend', 'warden-login.html')
+    return send_from_directory('frontend', 'warden-login.html')
 
 @app.route('/admin-login')
 def admin_login_page():
-    return send_from_directory('../frontend', 'admin-login.html')
+    return send_from_directory('frontend', 'admin-login.html')
 
 @app.route('/student-dashboard')
 def student_dashboard():
     if 'user_id' not in session or session.get('role') != 'student':
         return redirect('/student-login')
-    return send_from_directory('../frontend', 'student.html')
+    return send_from_directory('frontend', 'student.html')
 
 @app.route('/warden-dashboard')
 def warden_dashboard():
     if 'user_id' not in session or session.get('role') != 'warden':
         return redirect('/warden-login')
-    return send_from_directory('../frontend', 'warden.html')
+    return send_from_directory('frontend', 'warden.html')
 
 @app.route('/admin-dashboard')
 def admin_dashboard():
     if 'user_id' not in session or session.get('role') != 'admin':
         return redirect('/admin-login')
-    return send_from_directory('../frontend', 'admin.html')
+    return send_from_directory('frontend', 'admin.html')
 
 @app.route('/<path:path>')
 def static_files(path):
     # Prevent direct access to .html dashboard files
     if path in ['student.html', 'warden.html', 'admin.html']:
         return redirect('/')
-    return send_from_directory('../frontend', path)
+    return send_from_directory('frontend', path)
 
 # ========================= INITIALIZATION & MAIN =========================
 
