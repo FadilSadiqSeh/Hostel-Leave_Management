@@ -1,217 +1,107 @@
-## Project Structure
+# Hostel Leave Management System
 
-```
-bgsbu-hostel-leave-system/
+A modern, automated platform for managing student leave requests at Baba Ghulam Shah Badshah University (BGSBU). This system simplifies the leave application process for students and provides a streamlined dashboard for wardens and administrators to review and manage requests.
+
+## 📁 Project Structure
+
+```text
+Hostel Leave Management System/
+├── backend/
+│   ├── app.py              # Main Flask application
+│   ├── database.py         # MongoDB Atlas connection and schema
+│   ├── Procfile            # Deployment configuration for Render
+│   ├── requirements.txt    # Python dependencies
+│   └── runtime.txt         # Python version specification
 ├── frontend/
 │   ├── index.html          # Landing page
-│   ├── login.html          # Login page
-│   ├── register.html       # Registration page
-│   ├── admin.html          # Admin dashboard
-│   ├── warden.html         # Warden dashboard
-│   ├── style.css           # Main stylesheet
-│   └── script.js           # Client-side JavaScript
-├── backend/
-│   ├── app.py              # Flask application
-│   └── requirements.txt    # Python dependencies
-├── run_servers.bat         # Windows server runner
-└── README.md               # This file
+│   ├── dashboard.html      # Main student/warden dashboard
+│   ├── admin.html          # Admin management portal
+│   ├── style.css           # Modern CSS styling
+│   └── script.js           # Frontend logic and API integration
+├── .gitignore              # Git ignore rules
+└── README.md               # This documentation
 ```
 
-## Features
+## ✨ Features
 
-### 🎓 Student Features
-- User registration and authentication
-- Leave request submission with date selection
-- Request status tracking
-- Emergency contact information
+### 🎓 Student Portal
+- **Secure Registration/Login**: OTP-verified email registration.
+- **Leave Application**: Apply for leave with reasons and dates.
+- **Live Tracking**: Monitor request status (Pending/Approved/Rejected).
+- **Profile Management**: Update personal and hostel details.
 
-### 👨‍🏫 Warden Features
-- Hostel-specific leave request management
-- Approve/reject leave requests
-- Contact students directly
-- View current leave statuses
-- Quick actions for common tasks
+### 👨‍🏫 Warden Portal
+- **Dashboard**: View leave requests for assigned hostels.
+- **Bulk Actions**: Approve or reject multiple requests at once.
+- **Active Leaves**: Real-time list of students currently away from the hostel.
+- **Contact Access**: Quick access to parent/student contact details.
 
-### 👨‍💼 Admin Features
-- System-wide student management
-- User account creation and modification
-- System settings configuration
-- Analytics and reporting
-- Bulk operations
+### 👨‍💼 Admin Portal
+- **System Settings**: Configure system-wide parameters.
+- **Contact Management**: Update hostel warden contact details dynamically.
+- **Analytics**: View statistics on student strength and leave trends.
+- **User Management**: Manage warden and student accounts.
 
-## Technology Stack
+## 🚀 Technology Stack
 
-### Backend
-- **Python Flask** - Web framework
-- **SQLAlchemy** - Database ORM
-- **SQLite** - Database (easily replaceable with PostgreSQL/MySQL)
-- **Flask-CORS** - Cross-origin resource sharing
+- **Backend**: Python Flask
+- **Database**: MongoDB Atlas (Cloud)
+- **Email Service**: Flask-Mail (SMTP integration)
+- **Frontend**: Vanilla HTML5, CSS3, JavaScript (ES6)
+- **Authentication**: Role-based access control with session security & OTP.
 
-### Frontend
-- **HTML5** - Structure
-- **CSS3** - Styling with responsive design
-- **Vanilla JavaScript** - Client-side functionality
-- **Fetch API** - HTTP requests
+## 🛠️ Local Installation
 
-## Installation & Setup
+### 1. Prerequisites
+- Python 3.10+
+- A MongoDB Atlas cluster (or local MongoDB)
 
-### Prerequisites
-- Python 3.8 or higher
-- pip (Python package manager)
-
-### 1. Clone/Download the Project
+### 2. Setup Environment
 ```bash
-cd /path/to/your/project
+# Create and activate virtual environment
+python -m venv .venv
+source .venv/bin/activate  # On Windows: .venv\Scripts\activate
+
+# Install dependencies
+pip install -r backend/requirements.txt
 ```
 
-### 2. Install Python Dependencies
-```bash
-cd backend
-pip install -r requirements.txt
-cd ..
+### 3. Environment Variables
+Create a `backend/.env` file:
+```env
+MONGO_URI=your_mongodb_atlas_connection_string
+SECRET_KEY=your_secret_key
+MAIL_SERVER=smtp.gmail.com
+MAIL_PORT=587
+MAIL_USE_TLS=True
+MAIL_USERNAME=your_email@gmail.com
+MAIL_PASSWORD=your_app_password
+MAIL_DEFAULT_SENDER=your_email@gmail.com
 ```
 
-### 3. Initialize the Database
-The database will be automatically created when you first run the application.
-
-### 4. Run the Backend Server
+### 4. Run Application
 ```bash
 cd backend
 python app.py
 ```
-The backend will start on `http://localhost:5000`
+The application will be available at `http://127.0.0.1:5000`.
 
-### 5. Run the Frontend Server
-In a separate terminal:
-```bash
-cd frontend
-python -m http.server 8000
-```
-The frontend will be available at `http://localhost:8000`
+## ☁️ Deployment (Render)
 
-## Default Accounts
+This project is pre-configured for deployment on **Render**.
 
-### Admin Account
-- **Username:** admin@bgsbu.edu
-- **Password:** admin123
+1. **Connect Repository**: Connect your GitHub repo to Render.
+2. **Select Web Service**: Choose "Web Service" and select Python as the environment.
+3. **Root Directory**: Set this to `backend` (or leave as root and use the root Procfile).
+4. **Build Command**: `pip install -r requirements.txt`
+5. **Start Command**: Render will automatically use the `Procfile` (`gunicorn app:app`).
+6. **Environment Variables**: Add all variables from your `.env` file to Render's "Environment" tab.
 
-### Warden Account
-- **Username:** warden@bgsbu.edu
-- **Password:** warden123
+## 🔒 Security
+- Password hashing using `werkzeug.security`.
+- CSRF Protection on all sensitive API endpoints.
+- Role-based route protection.
+- Secure session cookies for production.
 
-## API Endpoints
-
-### Authentication
-- `POST /api/register` - User registration
-- `POST /api/login` - User login
-- `POST /api/logout` - User logout
-- `GET /api/profile` - Get user profile
-
-### Leave Requests
-- `POST /api/leave-requests` - Create leave request
-- `GET /api/leave-requests` - Get leave requests (filtered by role)
-- `PUT /api/leave-requests/<id>` - Update leave request status
-
-### Admin Only
-- `GET /api/students` - Get all students
-- `POST /api/students` - Add new student
-- `PUT /api/students/<id>` - Update student
-- `DELETE /api/students/<id>` - Delete student
-- `GET /api/stats` - Get system statistics
-- `GET /api/settings` - Get system settings
-- `PUT /api/settings` - Update system settings
-
-## Database Schema
-
-### Users Table
-- id (Primary Key)
-- username (Unique)
-- email (Unique)
-- password_hash
-- full_name
-- student_id (Unique, nullable)
-- hostel
-- room_number
-- role (student/warden/admin)
-- created_at
-- is_active
-
-### Leave Requests Table
-- id (Primary Key)
-- student_id (Foreign Key)
-- start_date
-- end_date
-- reason
-- status (pending/approved/rejected)
-- emergency_contact
-- submitted_at
-- reviewed_at
-- reviewed_by (Foreign Key)
-- remarks
-
-### System Settings Table
-- id (Primary Key)
-- setting_key (Unique)
-- setting_value
-- updated_at
-
-## Security Features
-
-- Password hashing with Werkzeug
-- Session-based authentication
-- Role-based access control
-- Input validation and sanitization
-- CORS protection
-- SQL injection prevention
-
-## Development
-
-### Adding New Features
-1. Update the database models in `app.py`
-2. Add new API endpoints
-3. Update the frontend JavaScript to call new endpoints
-4. Update HTML templates as needed
-
-### Database Migrations
-When you modify the database models:
-1. Delete the `hostel_leave_system.db` file
-2. Restart the Flask application (it will recreate the database)
-
-## Production Deployment
-
-### Environment Variables
-Create a `.env` file with:
-```
-SECRET_KEY=your-production-secret-key
-DATABASE_URL=your-database-url
-FLASK_ENV=production
-```
-
-### Database
-Replace SQLite with PostgreSQL/MySQL for production:
-```python
-app.config['SQLALCHEMY_DATABASE_URI'] = 'postgresql://user:password@localhost/dbname'
-```
-
-### Security
-- Change default admin/warden passwords
-- Use HTTPS in production
-- Implement proper session management
-- Add rate limiting
-- Enable CSRF protection
-
-## Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Test thoroughly
-5. Submit a pull request
-
-## License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
-
-## Support
-
-For support or questions, please contact the development team at BGSBU Rajouri.
+## 📄 License
+This project is for use by the BGSBU Hostel Management. All rights reserved.
